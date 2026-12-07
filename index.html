@@ -3,8 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ZkyRoyale: Clash Legends</title>
+    <title>Z-Royale</title>
     <meta name="theme-color" content="#0b1024">
+    <meta name="description" content="Ayo mabar dan adu strategi dek kartu 2.5D di Arena Z-Royale! Kumpulkan 70+ kartu Hero & Skill epik, taklukkan Bos Void, dan raih gelar Dewa Royale!">
+
+    <!-- PWA & App Icons -->
+    <link rel="icon" type="image/jpeg" href="https://i.ibb.co.com/xqVC8KSH/Gemini-Generated-Image-e9184ce9184ce918.jpg">
+    <link rel="apple-touch-icon" href="https://i.ibb.co.com/xqVC8KSH/Gemini-Generated-Image-e9184ce9184ce918.jpg">
+
+    <!-- WhatsApp & Social Media Link Preview (Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Z-Royale">
+    <meta property="og:title" content="⚔️ Z-Royale — Berani Adu Dek di Arena?">
+    <meta property="og:description" content="🔥 Ayo mabar sekarang! Susun 8 kartu Hero & Skill andalanmu, hancurkan Menara Raja lawan, dan rebut gelar Dewa Royale!">
+    <meta property="og:image" content="https://i.ibb.co.com/xqVC8KSH/Gemini-Generated-Image-e9184ce9184ce918.jpg">
+    <meta property="og:image:secure_url" content="https://i.ibb.co.com/xqVC8KSH/Gemini-Generated-Image-e9184ce9184ce918.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+
+    <!-- Twitter / X Preview -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="⚔️ Z-Royale — Berani Adu Dek di Arena?">
+    <meta name="twitter:description" content="🔥 Ayo mabar sekarang! Susun 8 kartu Hero & Skill andalanmu, hancurkan Menara Raja lawan, dan rebut gelar Dewa Royale!">
+    <meta name="twitter:image" content="https://i.ibb.co.com/xqVC8KSH/Gemini-Generated-Image-e9184ce9184ce918.jpg">
+
+    <script>
+        function initPwaManifest(icon192, icon512) {
+    try {
+        const oldManifest = document.querySelector('link[rel="manifest"]');
+        if (oldManifest) oldManifest.remove();
+
+        const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+        const safeStartUrl = isHttp ? location.href.split('#')[0] : 'https://zkyroyale.app/';
+        const fallbackLogo = 'https://i.ibb.co.com/xqVC8KSH/Gemini-Generated-Image-e9184ce9184ce918.jpg';
+        const i192 = icon192 || fallbackLogo;
+        const i512 = icon512 || fallbackLogo;
+
+        const manifestData = {
+            name: 'Z-Royale: Clash Legends',
+            short_name: 'Z-Royale',
+            start_url: safeStartUrl,
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#0b1024',
+            theme_color: '#0b1024',
+            icons: [
+                { src: i192, sizes: '192x192', type: i192.startsWith('data:image/png') ? 'image/png' : 'image/jpeg', purpose: 'any' },
+                { src: i512, sizes: '512x512', type: i512.startsWith('data:image/png') ? 'image/png' : 'image/jpeg', purpose: 'any' }
+            ]
+        };
+
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestData));
+        document.head.appendChild(manifestLink);
+    } catch (e) {}
+}
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -219,7 +276,10 @@
 
 <div id="settingModal" class="modal-bg" onclick="if(event.target===this)closeModal('settingModal')">
     <div class="modal-box" style="max-width:360px;border-color:#fbbf24;">
-        <h3 class="font-royal text-sm font-black text-amber-300 text-center mb-3">PENGATURAN</h3>
+        <div class="flex items-center justify-center gap-2 mb-3">
+            <img src="https://i.ibb.co.com/xqVC8KSH/Gemini-Generated-Image-e9184ce9184ce918.jpg" alt="ZkyRoyale" class="w-8 h-8 rounded-lg border border-amber-400 object-cover">
+            <h3 class="font-royal text-sm font-black text-amber-300">PENGATURAN</h3>
+        </div>
         <div class="space-y-2.5 text-xs">
             <div class="flex items-center justify-between bg-slate-900 p-2.5 rounded-xl border border-slate-700">
                 <span class="font-bold">🎵 Musik Fantasi (BGM)</span>
@@ -229,6 +289,8 @@
                 <span class="font-bold">🗣️ Efek Suara &amp; Vokal (SFX)</span>
                 <button id="btnSfx" onclick="toggleAudio('sfx')" class="px-3 py-1 rounded-lg bg-sky-400 text-slate-950 font-extrabold cursor-pointer">ON</button>
             </div>
+            <button onclick="installPwaApp()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-extrabold cursor-pointer shadow">📲 Instal Aplikasi ZkyRoyale</button>
+            <button onclick="shareToWhatsApp()" class="w-full py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-bold cursor-pointer">💬 Ajak Teman Mabar (WhatsApp)</button>
             <button onclick="downloadHtmlFile()" class="w-full py-2.5 rounded-xl bg-sky-500/20 border border-sky-400 text-sky-300 font-bold cursor-pointer">⬇️ Unduh File Game (ZkyRoyale.html)</button>
             <div class="bg-rose-950/40 border border-rose-500/40 rounded-xl p-2.5">
                 <button id="btnResetAsk" onclick="document.getElementById('btnResetAsk').classList.add('hidden');document.getElementById('resetConfirmRow').classList.remove('hidden');" class="w-full py-2 rounded-lg bg-rose-500/20 border border-rose-400 text-rose-300 font-bold cursor-pointer">🗑️ Reset Semua Progres</button>
@@ -246,6 +308,41 @@
 </div>
 
 <script>
+/* ============================================================================
+   0. PWA INSTALL PROMPT & WHATSAPP INVITE SHARE
+   ============================================================================ */
+let deferredInstallPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+});
+
+async function installPwaApp() {
+    if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+            showToast('✅ Menginstal ZkyRoyale ke perangkat...');
+        }
+        deferredInstallPrompt = null;
+    } else if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+        showToast('✅ Aplikasi ZkyRoyale sudah terinstal!');
+    } else {
+        showToast('📲 Ketuk titik 3 (⋮) di pojok kanan atas Chrome lalu pilih "Instal aplikasi"!');
+    }
+}
+
+function shareToWhatsApp() {
+    const gameUrl = window.location.href;
+    const inviteText =
+        `⚔️ *Ayo Mabar ZkyRoyale: Clash Legends!* 🔥\n\n` +
+        `Susun 8 kartu Hero & Skill andalanmu, hancurkan Menara Raja lawan, dan rebut gelar *Dewa Royale*! 🏆👑\n\n` +
+        `Main langsung di sini:\n${gameUrl}`;
+    const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(inviteText)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+}
+
 /* ============================================================================
    1. DISTINCT 2.5D CHARACTER & SPELL RENDERER (32 UNIQUE DESIGNS WITH ANIMATED LEGS!)
    ============================================================================ */
@@ -1382,7 +1479,8 @@ function loadState() {
         return m;
     } catch (e) { return defaultState(); }
 }
-function saveState() { if (state.gmMode) { state.gold = 999999999; state.tickets = 999; } try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} }function getMaxXp(lv) { return Math.floor(100 * Math.pow(lv, 1.45)); }
+function saveState() { if (state.gmMode) { state.gold = 999999999; state.tickets = 999; } try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} }
+function getMaxXp(lv) { return Math.floor(100 * Math.pow(lv, 1.45)); }
 function getPvpRank(tr) { let r = PVP_RANKS[0]; for (const x of PVP_RANKS) if (tr >= x.min) r = x; return r; }
 function getCardStat(card, lv, baseVal) { return Math.round(baseVal * Math.pow(1.12, lv - 1)); }
 
@@ -1408,7 +1506,6 @@ function initAudio() {
         if (AC) actx = new AC();
     }
     if (actx && actx.state === 'suspended') actx.resume();
-    // Hanya mulai BGM jika mode bukan 'stopped' (layar Win/Lose)
     if (!bgmInt && state.audio.bgm && bgmMode !== 'stopped') startBgm();
 }
 
@@ -1494,7 +1591,6 @@ function startBgm() {
     const intervalMs = bgmMode === 'battle' ? 160 : 240;
     bgmInt = setInterval(() => {
         if (!actx || actx.state !== 'running' || !state.audio.bgm || bgmMode === 'stopped') return;
-        // Jika battle sudah selesai, hentikan BGM segera
         if (battle && battle.over && bgmMode === 'battle') {
             stopBgm();
             return;
@@ -1549,7 +1645,6 @@ function playNoiseBurst(dur, filterFreq, gainVal = 0.12, delay = 0) {
     src.connect(flt); flt.connect(g); g.connect(actx.destination);
     src.start(now);
 }
-
 function playDeploySfx(cardId, isPlayer = true) {
     if (!state.audio.sfx) return;
     initAudio(); if (!actx) return;
@@ -1580,13 +1675,11 @@ function playDeploySfx(cardId, isPlayer = true) {
     };
 
     if (cardId === 'archer') {
-        // Petikan tali busur + siulan 2 anak panah + nada tinggi cerah
         tone(240, 520, 0.11, 'triangle', 0, 0.11);
         playNoiseBurst(0.11, 2600, 0.08, 0.06);
         playNoiseBurst(0.11, 3000, 0.08, 0.15);
         tone(1046, 1396, 0.16, 'sine', 0.12, 0.09);
     } else if (cardId === 'darkk') {
-        // Terompet perang gelap dalam + dentuman gada berduri besi
         tone(98, 78, 0.36, 'sawtooth', 0, 0.13);
         tone(146.83, 123.47, 0.32, 'sawtooth', 0.05, 0.09);
         tone(62, 38, 0.40, 'sine', 0, 0.18);
@@ -1668,44 +1761,34 @@ function playSfx(type) {
         playNoiseBurst(0.28, 1400, 0.09, 0.28);
     }
     else if (type === 'win') {
-        // FANFARE MERIAH: "JENG! JENG! JENG! JEEEEENG!"
         speakVoice('Victory! Champion of the Arena!', 1.14, 1.06, true, 'female');
-        // 1. JENG! (C5 + E5)
         tone(523.25, 523.25, 0.16, 'sawtooth', 0.00, 0.12);
         tone(659.25, 659.25, 0.16, 'triangle', 0.00, 0.11);
         tone(130.81, 90.00,  0.17, 'sine',     0.00, 0.16);
-        // 2. JENG! (E5 + G5)
         tone(659.25, 659.25, 0.16, 'sawtooth', 0.19, 0.12);
         tone(783.99, 783.99, 0.16, 'triangle', 0.19, 0.11);
         tone(164.81, 110.00, 0.17, 'sine',     0.19, 0.16);
-        // 3. JENG! (G5 + C6)
         tone(783.99, 783.99, 0.16, 'sawtooth', 0.38, 0.13);
         tone(1046.5, 1046.5, 0.16, 'triangle', 0.38, 0.12);
         tone(196.00, 130.00, 0.17, 'sine',     0.38, 0.17);
-        // 4. JEEEEENG! (Akord C Mayor megah + simbal kilau + sorakan penonton)
         tone(523.25, 523.25, 0.95, 'triangle', 0.58, 0.12);
         tone(659.25, 659.25, 0.95, 'triangle', 0.58, 0.11);
         tone(783.99, 783.99, 0.95, 'sawtooth', 0.58, 0.11);
         tone(1046.5, 1046.5, 1.05, 'sawtooth', 0.58, 0.14);
         tone(130.81, 65.41,  0.85, 'sine',     0.58, 0.18);
-        // Lonceng kilau & tepuk tangan penonton
         tone(1567.98, 1567.98, 0.55, 'sine', 0.68, 0.08);
         tone(2093.00, 2093.00, 0.65, 'sine', 0.80, 0.08);
         playNoiseBurst(0.95, 2400, 0.12, 0.55);
         playNoiseBurst(0.85, 3100, 0.09, 0.75);
     }
     else if (type === 'lose') {
-        // NADA KEKALAHAN DRAMATIS: "Jeng... jeng... jeng... jeeeeeng~"
         speakVoice('Defeat!', 0.78, 0.94, true, 'male');
         tone(293.66, 293.66, 0.25, 'sawtooth', 0.00, 0.11);
         tone(146.83, 146.83, 0.25, 'triangle', 0.00, 0.10);
-
         tone(277.18, 277.18, 0.25, 'sawtooth', 0.28, 0.11);
         tone(138.59, 138.59, 0.25, 'triangle', 0.28, 0.10);
-
         tone(261.63, 261.63, 0.25, 'sawtooth', 0.56, 0.11);
         tone(130.81, 130.81, 0.25, 'triangle', 0.56, 0.10);
-
         tone(246.94, 185.00, 0.92, 'sawtooth', 0.86, 0.13);
         tone(123.47, 92.50,  0.92, 'triangle', 0.86, 0.12);
         tone(82.41,  45.00,  0.65, 'sine',     0.86, 0.16);
@@ -2113,7 +2196,7 @@ function downloadHtmlFile() {
 }
 
 /* ============================================================================
-   6. REAL-TIME 2.5D BATTLE ENGINE (WITH 3-2-1-START COUNTDOWN & 32 CARDS)
+   6. REAL-TIME 2.5D BATTLE ENGINE (WITH 3-2-1-START COUNTDOWN & 70 CARDS)
    ============================================================================ */
 const AW = 360, AH = 540, RIVER_Y = 270, BRIDGE_L = 88, BRIDGE_R = 272;
 const bCanvas = document.getElementById('arenaCanvas');
@@ -2246,7 +2329,7 @@ function deployCard(team, cardId, lv, x, y) {
         const dmg = getCardStat(c, lv, c.dmg);
         if (c.buff) {
             battle.zones.push({ team, x, y, rad: c.rad, dur: c.dur, maxDur: c.dur, buff: c.buff, dmg, col: c.col, tick: 0 });
-            } else if (cardId === 'meteorshower') {
+        } else if (cardId === 'meteorshower') {
             [[-28, -18, 0], [26, 10, -0.22], [0, -6, -0.44]].forEach(([ox, oy, delay]) => {
                 battle.skyDrops.push({ kind: 'meteor', team, x: x + ox, y: y + oy, rad: c.rad, dmg, stun: 0, sx: x + ox - 70, sy: y + oy - 340, t: delay, dur: 0.44, hitDone: false });
             });
@@ -2293,20 +2376,20 @@ function deployCard(team, cardId, lv, x, y) {
         for (let i = 0; i < cnt; i++) {
             const ox = cnt > 1 ? (i - (cnt - 1) / 2) * 18 : 0;
             battle.units.push({
-             team, name: c.name, vis: c.vis,
-             x: Math.max(24, Math.min(AW - 24, x + ox)), y,
-             hp: getCardStat(c, lv, c.hp), maxHp: getCardStat(c, lv, c.hp),
-             atk: getCardStat(c, lv, c.atk), spd: c.spd, rng: c.rng, cdMax: c.cd, cd: 0.2,
-             flying: !!c.flying, targetBldg: !!c.targetBldg, jumpRiver: !!c.jumpRiver,
-             beamRamp: !!c.beamRamp, beamHeat: 1, healAura: c.healAura || 0,
-             isBuilding: c.type === 'building', decayRate: c.lifeTime ? (getCardStat(c, lv, c.hp) / c.lifeTime) : 0,
-             splash: c.splash || 0, stun: c.stun || 0, slowOnDeath: !!c.slowOnDeath, projCol: c.projCol || null,
-             freezeT: 0, rageT: 0, hurtT: 0, atkAnim: 0, walk: 0,
-             overclock: !!c.overclock, knockbackHit: c.knockbackHit || 0, suicideHit: !!c.suicideHit,
-             frostAura: !!c.frostAura, summonSkelCd: c.summonSkelCd || 0, summonT: c.summonSkelCd || 0,
-             deathSkels: c.deathSkels || 0, spawnBatCd: c.spawnBatCd || 0, spawnBatT: c.spawnBatCd || 0,
-             deathBats: c.deathBats || 0, rageAuraRad: c.rageAuraRad || 0
-         });
+                team, name: c.name, vis: c.vis,
+                x: Math.max(24, Math.min(AW - 24, x + ox)), y,
+                hp: getCardStat(c, lv, c.hp), maxHp: getCardStat(c, lv, c.hp),
+                atk: getCardStat(c, lv, c.atk), spd: c.spd, rng: c.rng, cdMax: c.cd, cd: 0.2,
+                flying: !!c.flying, targetBldg: !!c.targetBldg, jumpRiver: !!c.jumpRiver,
+                beamRamp: !!c.beamRamp, beamHeat: 1, healAura: c.healAura || 0,
+                isBuilding: c.type === 'building', decayRate: c.lifeTime ? (getCardStat(c, lv, c.hp) / c.lifeTime) : 0,
+                splash: c.splash || 0, stun: c.stun || 0, slowOnDeath: !!c.slowOnDeath, projCol: c.projCol || null,
+                freezeT: 0, rageT: 0, hurtT: 0, atkAnim: 0, walk: 0,
+                overclock: !!c.overclock, knockbackHit: c.knockbackHit || 0, suicideHit: !!c.suicideHit,
+                frostAura: !!c.frostAura, summonSkelCd: c.summonSkelCd || 0, summonT: c.summonSkelCd || 0,
+                deathSkels: c.deathSkels || 0, spawnBatCd: c.spawnBatCd || 0, spawnBatT: c.spawnBatCd || 0,
+                deathBats: c.deathBats || 0, rageAuraRad: c.rageAuraRad || 0
+            });
             if (c.deployAnywhere) {
                 battle.fx.push({ x, y, rad: 28, col: '#d97706', life: 0.35, max: 0.35 });
             }
@@ -2407,7 +2490,6 @@ function damageTower(t, dmg) {
 function updateBattle(dt) {
     const b = battle;
 
-    // 3 - 2 - 1 - START! Pre-Battle Countdown
     if (b.countdown > 0) {
         b.countdown -= dt;
         const step = Math.ceil(b.countdown - 0.4);
@@ -2462,7 +2544,6 @@ function updateBattle(dt) {
         renderHand();
     }
 
-    // Enemy AI
     b.enSpawnCd -= dt;
     if (b.mode === 'pvp' || b.mode === 'event_sd') {
         if (b.enSpawnCd <= 0 && b.enElixir >= 4) {
@@ -2493,7 +2574,6 @@ function updateBattle(dt) {
         }
     }
 
-    // Update Sky Drops
     for (let i = b.skyDrops.length - 1; i >= 0; i--) {
         const sd = b.skyDrops[i];
         sd.t += dt;
@@ -2537,7 +2617,6 @@ function updateBattle(dt) {
         if (sd.t >= sd.dur + 0.16) b.skyDrops.splice(i, 1);
     }
 
-    // Active Spell Zones
     for (let i = b.zones.length - 1; i >= 0; i--) {
         const z = b.zones[i]; z.dur -= dt; z.tick -= dt;
         if (z.tick <= 0) {
@@ -2548,14 +2627,13 @@ function updateBattle(dt) {
                     else if (z.buff === 'heal' && u.team === z.team) u.hp = Math.min(u.maxHp, u.hp + z.dmg);
                     else if (z.buff === 'shield' && u.team === z.team) { u.hp = Math.min(u.maxHp, u.hp + z.dmg); u.rageT = 0.8; }
                     else if (z.buff === 'poison' && u.team !== z.team) damageTarget(u, z.dmg);
-                 else if (z.buff === 'quicksand' && u.team !== z.team && !u.flying) { damageTarget(u, z.dmg); u.slowT = Math.max(u.slowT || 0, 0.8); }
+                    else if (z.buff === 'quicksand' && u.team !== z.team && !u.flying) { damageTarget(u, z.dmg); u.slowT = Math.max(u.slowT || 0, 0.8); }
                 }
             });
         }
         if (z.dur <= 0) b.zones.splice(i, 1);
     }
 
-    // Towers Aim & Shoot
     b.towers.forEach(t => {
         if (t.hp <= 0) return;
         t.cd = Math.max(0, t.cd - dt);
@@ -2583,7 +2661,6 @@ function updateBattle(dt) {
         }
     });
 
-    // Units & Buildings Movement & Combat
     for (let i = b.units.length - 1; i >= 0; i--) {
         const u = b.units[i];
         if (u.isBuilding && u.decayRate > 0) u.hp -= u.decayRate * dt;
@@ -2594,7 +2671,6 @@ function updateBattle(dt) {
         u.atkAnim = Math.max(0, u.atkAnim - dt * 4);
         if (u.freezeT > 0) { u.freezeT -= dt; continue; }
 
-        // Aura & Summon pasif
         if (u.rageAuraRad > 0) {
             b.units.forEach(ally => {
                 if (ally.team === u.team && Math.hypot(ally.x - u.x, ally.y - u.y) <= u.rageAuraRad) {
@@ -2677,13 +2753,13 @@ function updateBattle(dt) {
                 }
 
                 if (u.rng > 45) {
-                 b.projs.push({ team: u.team, x: u.x, y: u.y - 14, target, spd: 250, dmg: finalAtk, col: u.projCol || '#fde047', splash: u.splash, stun: u.stun });
-             } else {
-                 if (u.splash > 0) applyAreaDamage(u.team, target.x, target.y, u.splash, finalAtk, u.stun, u.knockbackHit || 0);
-                 else if (target.id) damageTower(target, finalAtk);
-                 else damageTarget(target, finalAtk);
-                 if (u.suicideHit) u.hp = 0;
-             }
+                    b.projs.push({ team: u.team, x: u.x, y: u.y - 14, target, spd: 250, dmg: finalAtk, col: u.projCol || '#fde047', splash: u.splash, stun: u.stun });
+                } else {
+                    if (u.splash > 0) applyAreaDamage(u.team, target.x, target.y, u.splash, finalAtk, u.stun, u.knockbackHit || 0);
+                    else if (target.id) damageTower(target, finalAtk);
+                    else damageTarget(target, finalAtk);
+                    if (u.suicideHit) u.hp = 0;
+                }
             }
         } else if (!u.isBuilding && u.spd > 0) {
             if (u.beamRamp) u.beamHeat = 1;
@@ -2699,7 +2775,6 @@ function updateBattle(dt) {
         }
     }
 
-    // Projectiles
     for (let i = b.projs.length - 1; i >= 0; i--) {
         const p = b.projs[i], tx = p.target.x, ty = p.target.y;
         const d = Math.hypot(tx - p.x, ty - p.y);
@@ -2967,7 +3042,6 @@ function drawBattle(timeSec) {
     c.save();
     if (b.shake > 0) c.translate((Math.random() - 0.5) * b.shake, (Math.random() - 0.5) * b.shake);
 
-    // 1. Smooth Checkerboard Arena Field
     const tile = 30;
     for (let y = 0; y < AH; y += tile) {
         for (let x = 0; x < AW; x += tile) {
@@ -2979,7 +3053,6 @@ function drawBattle(timeSec) {
     b.decos.forEach(d => { c.globalAlpha = 0.35; c.beginPath(); c.arc(d.x, d.y, d.r, 0, Math.PI * 2); c.fill(); });
     c.globalAlpha = 1;
 
-    // 2. Animated Flowing River
     c.fillStyle = b.biome.shore; c.fillRect(0, RIVER_Y - 19, AW, 38);
     const rg = c.createLinearGradient(0, RIVER_Y - 15, 0, RIVER_Y + 15);
     rg.addColorStop(0, b.biome.river1); rg.addColorStop(0.5, b.biome.river2); rg.addColorStop(1, b.biome.river1);
@@ -2990,7 +3063,6 @@ function drawBattle(timeSec) {
         c.beginPath(); c.roundRect(rx, RIVER_Y - 5 + (i % 2) * 8, 18, 3, 2); c.fill();
     }
 
-    // 3. Arched Bridges
     [BRIDGE_L, BRIDGE_R].forEach(bx => {
         c.fillStyle = 'rgba(0,0,0,0.3)'; c.fillRect(bx - 24, RIVER_Y - 18, 48, 40);
         c.fillStyle = b.biome.bridge; c.strokeStyle = '#0f172a'; c.lineWidth = 1.6;
@@ -3002,7 +3074,6 @@ function drawBattle(timeSec) {
         c.fillRect(bx + 20, RIVER_Y - 21, 5, 42); c.strokeRect(bx + 20, RIVER_Y - 21, 5, 42);
     });
 
-    // 4. Translucent Deploy Zone
     if (b.selectedSlot >= 0) {
         const minY = getDeployMinY(CARDS[b.hand[b.selectedSlot]].type === 'spell', CARDS[b.hand[b.selectedSlot]]);
         c.fillStyle = 'rgba(56,189,248,0.16)';
@@ -3010,17 +3081,14 @@ function drawBattle(timeSec) {
         c.strokeStyle = 'rgba(56,189,248,0.85)'; c.lineWidth = 2; c.setLineDash([6, 4]); c.stroke(); c.setLineDash([]);
     }
 
-    // 5. Spell Zones
     b.zones.forEach(z => {
         c.save(); c.globalAlpha = 0.25; c.fillStyle = z.col;
         c.beginPath(); c.arc(z.x, z.y, z.rad, 0, Math.PI * 2); c.fill();
         c.globalAlpha = 0.75; c.strokeStyle = z.col; c.lineWidth = 2; c.stroke(); c.restore();
     });
 
-    // 6. Castle Towers
     b.towers.forEach(t => drawCastleTower(t, timeSec));
 
-    // 7. Distinct 2.5D Units with Animated Legs (Sorted by Y)
     [...b.units].sort((a, d) => a.y - d.y).forEach(u => {
         const bob = u.flying ? Math.sin(timeSec * 6) * 4 - 10 : Math.abs(Math.sin(u.walk)) * -2.2;
         drawUnit25D(c, u.vis, u.x, u.y, 1.0, u.team === 1, { bob, atk: u.atkAnim, flash: u.hurtT > 0, t: timeSec, walk: u.walk, inArena: true });
@@ -3034,7 +3102,6 @@ function drawBattle(timeSec) {
         c.beginPath(); c.roundRect(bx, by, Math.max(0, bw * (u.hp / u.maxHp)), 3, 1.5); c.fill();
     });
 
-    // 8. Projectiles
     b.projs.forEach(p => {
         c.save();
         if (p.isCannon) {
@@ -3052,10 +3119,8 @@ function drawBattle(timeSec) {
         c.restore();
     });
 
-    // 9. Falling Sky Spells
     drawSkyDrops();
 
-    // 10. Explosion FX, Lightning Bolt, Floating Damage & Crowns
     b.fx.forEach(f => {
         const a = Math.max(0, f.life / f.max);
         c.save();
@@ -3081,7 +3146,6 @@ function drawBattle(timeSec) {
         c.font = '20px sans-serif'; c.fillText('👑', cx, cy);
     });
 
-    // 11. 3 - 2 - 1 - START! Animated Center Countdown Overlay
     if (b.countdown > 0) {
         const step = Math.ceil(b.countdown - 0.4);
         const label = step >= 1 ? String(step) : 'START!';
@@ -3119,8 +3183,6 @@ function drawBattle(timeSec) {
 function endBattle(playerWon) {
     if (!battle || battle.over) return;
     battle.over = true;
-
-    // Hentikan musik battle seketika agar tidak bertabrakan dengan suara Win/Lose
     stopBgm();
 
     const b = battle; let lines = [];
@@ -3196,7 +3258,98 @@ function exitBattleToLobby() {
     updateHud(); renderTab();
 }
 
-window.onload = () => { updateHud(); switchTab('battle'); };
+/* ============================================================================
+   8. PWA MANIFEST & APP ICON
+   ============================================================================ */
+window._zkyLogoUrl = 'https://i.ibb.co.com/xqVC8KSH/Gemini-Generated-Image-e9184ce9184ce918.jpg';
+
+function createPngIconDataUrl(img, size) {
+    try {
+        const cv = document.createElement('canvas');
+        cv.width = size;
+        cv.height = size;
+        const ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, size, size);
+        return cv.toDataURL('image/png');
+    } catch (e) {
+        return null;
+    }
+}
+
+function initPwaManifest(icon192, icon512) {
+    try {
+        const oldManifest = document.querySelector('link[rel="manifest"]');
+        if (oldManifest) oldManifest.remove();
+
+        const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+        const safeStartUrl = isHttp ? location.href.split('#')[0] : 'https://z-royale.app/';
+        const i192 = icon192 || window._zkyLogoUrl;
+        const i512 = icon512 || window._zkyLogoUrl;
+
+        const manifestData = {
+            name: 'Z-Royale',
+            short_name: 'Z-Royale',
+            description: 'Game strategi kartu & adu menara real-time 2.5D! Kumpulkan 70+ Hero & Skill legendaris.',
+            start_url: safeStartUrl,
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#0b1024',
+            theme_color: '#0b1024',
+            icons: [
+                {
+                    src: i192,
+                    sizes: '192x192',
+                    type: i192.startsWith('data:image/png') ? 'image/png' : 'image/jpeg',
+                    purpose: 'any'
+                },
+                {
+                    src: i512,
+                    sizes: '512x512',
+                    type: i512.startsWith('data:image/png') ? 'image/png' : 'image/jpeg',
+                    purpose: 'any'
+                }
+            ]
+        };
+
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestData));
+        document.head.appendChild(manifestLink);
+    } catch (e) {}
+}
+
+function initPwaIcon() {
+    try {
+        const setHeadLink = (rel, href) => {
+            let el = document.querySelector(`link[rel="${rel}"]`);
+            if (!el) {
+                el = document.createElement('link');
+                el.rel = rel;
+                document.head.appendChild(el);
+            }
+            el.href = href;
+        };
+        setHeadLink('icon', window._zkyLogoUrl);
+        setHeadLink('apple-touch-icon', window._zkyLogoUrl);
+
+        initPwaManifest(window._zkyLogoUrl, window._zkyLogoUrl);
+
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+            const p192 = createPngIconDataUrl(img, 192);
+            const p512 = createPngIconDataUrl(img, 512);
+            if (p192 && p512) initPwaManifest(p192, p512);
+        };
+        img.src = window._zkyLogoUrl;
+    } catch (e) {}
+}
+
+window.onload = () => {
+    updateHud();
+    switchTab('battle');
+    initPwaIcon();
+};
 </script>
 </body>
 </html>
